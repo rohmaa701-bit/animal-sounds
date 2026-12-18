@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffe3c4">
+<link rel="manifest" href="/animal-sounds/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/animal-sounds/icon-192.png">
+<link rel="apple-touch-icon" href="/animal-sounds/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>أصوات الحيوانات</title>
 <style>
   :root{
@@ -331,6 +336,13 @@ $('reset').addEventListener('click', () => {
   newRound();
 });
 newRound();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/animal-sounds/sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
